@@ -1,0 +1,51 @@
+<%- include('partials/header', { pageTitle: 'Accès Réservé • ' + channelName + ' Sub Nexus' }) %>
+
+<main class="main-wrapper">
+
+  <div style="max-width: 720px; margin: 0 auto;">
+    <div class="nexus-card" style="text-align: center; border-color: rgba(235,4,0,0.3); background: linear-gradient(135deg, rgba(235,4,0,0.06), rgba(18,18,24,0.95));">
+      
+      <div style="width: 72px; height: 72px; background: rgba(235,4,0,0.15); border: 2px solid var(--live-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.5rem; box-shadow: 0 0 25px var(--live-red-glow);">
+        🔒
+      </div>
+
+      <span class="badge badge-not-sub" style="margin-bottom: 1rem; font-size: 0.82rem; padding: 5px 14px; background: rgba(235,4,0,0.15); color: #ff5e5b; border: 1px solid #eb0400; border-radius: 99px;">
+        Accès Réservé aux Abonnés
+      </span>
+
+      <h1 style="font-size: 2.2rem; font-weight: 900; margin-bottom: 1rem; color: #fff;">
+        Cette zone est protégée pour les Subs
+      </h1>
+
+      <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 2rem;">
+        Bonjour <strong><%= user.displayName %></strong> ! Vous êtes bien authentifié via Twitch, mais aucun abonnement actif (Sub Tier 1/2/3, Sub Offert ou Prime) n'a été détecté pour la chaîne de <strong><%= channelName %></strong>.
+      </p>
+
+      <div style="background: rgba(0,0,0,0.35); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 2rem; text-align: left;">
+        <h4 style="font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">💡 Vous venez de vous abonner ou d'utiliser votre Prime ?</h4>
+        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
+          Les serveurs de Twitch mettent parfois quelques secondes à synchroniser les nouveaux abonnements. Cliquez sur le bouton <strong>« Revérifier mon statut »</strong> ci-dessous.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a href="https://twitch.tv/subs/<%= channelName %>" target="_blank" rel="noopener" class="btn-nexus btn-primary-twitch" style="font-size: 1.05rem; padding: 0.9rem 2rem;">
+          <span>⭐ S'abonner sur Twitch</span>
+          <span>↗</span>
+        </a>
+        <button id="ajax-check-sub-btn" class="btn-nexus btn-glass" style="font-size: 1.05rem;">
+          <span>🔄 Revérifier mon statut</span>
+        </button>
+      </div>
+
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-subtle); padding-top: 1.5rem; display: flex; justify-content: center; gap: 16px;">
+        <a href="/" class="btn-nexus btn-glass btn-sm">← Retour à l'accueil</a>
+        <a href="/logout" class="btn-nexus btn-glass btn-sm">Changer de compte</a>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,24 @@
+<%- include('partials/header', { pageTitle: 'Erreur • ' + channelName + ' Sub Nexus' }) %>
+
+<main class="main-wrapper">
+
+  <div style="max-width: 620px; margin: 3rem auto;">
+    <div class="nexus-card" style="text-align: center; border-color: rgba(235,4,0,0.4); background: linear-gradient(135deg, rgba(235,4,0,0.06), rgba(18,18,24,0.95));">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+      <h1 style="font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 1rem;">
+        <%= typeof title !== "undefined" ? title : "Une anomalie est survenue" %>
+      </h1>
+      <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: 2rem;">
+        <%= typeof message !== "undefined" ? message : "Impossible de compléter la requête. Veuillez vérifier votre connexion ou vos clés d'API Twitch." %>
+      </p>
+
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <a href="/" class="btn-nexus btn-primary-twitch">Retourner à l'accueil</a>
+        <a href="/login" class="btn-nexus btn-glass">Réessayer la connexion</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,266 @@
+<%- include('partials/header', { pageTitle: 'Espace VIP • ' + channelName + ' Sub Nexus' }) %>
+
+<main class="main-wrapper">
+
+  <!-- Bannière de bienvenue personnalisée pour l'abonné -->
+  <section class="nexus-card" style="margin-bottom: 2.5rem; background: linear-gradient(135deg, rgba(145,70,255,0.12), rgba(16,16,22,0.85)); border-color: var(--border-active);">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <div style="position: relative;">
+          <img src="<%= user.profileImageUrl %>" alt="<%= user.displayName %>" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--twitch-primary); box-shadow: 0 0 20px var(--twitch-glow);">
+          <span style="position: absolute; bottom: 0; right: 0; background: var(--neon-green); color: #000; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; border: 2px solid #000;" title="Abonnement Actif">✓</span>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+            <h1 style="font-size: 1.8rem; font-weight: 900; color: #fff;">Bienvenue, <%= user.displayName %> !</h1>
+            <span class="badge badge-sub" style="font-size: 0.8rem; padding: 4px 12px; background: rgba(0,245,147,0.15); color: #00f593; border: 1px solid #00f593; border-radius: 99px;">
+              👑 <%= user.subDetails ? user.subDetails.tierLabel : "Sub Actif" %>
+            </span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Votre abonnement à la chaîne de <strong><%= channelName %></strong> est vérifié. Vous profitez d'un accès illimité à l'intégralité du contenu réservé.
+          </p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <button id="ajax-check-sub-btn" class="btn-nexus btn-glass btn-sm" title="Vérifier la validité de l'abonnement">
+          <span>🔄 Revérifier mon statut</span>
+        </button>
+        <a href="/logout" class="btn-nexus btn-glass btn-sm">Se déconnecter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation par Onglets du Hub VIP -->
+  <div class="nexus-tabs">
+    <button class="tab-btn active" data-tab="tab-vods">
+      <span>🎬</span>
+      <span>Rediffusions & VODs</span>
+    </button>
+    <button class="tab-btn" data-tab="tab-vault">
+      <span>📦</span>
+      <span>Le Coffre VIP (Bonus & Mods)</span>
+    </button>
+    <button class="tab-btn" data-tab="tab-suggestions">
+      <span>💡</span>
+      <span>Boîte à Idées des Abonnés</span>
+    </button>
+    <button class="tab-btn" data-tab="tab-passport">
+      <span>🎖️</span>
+      <span>Mon Passeport Sub</span>
+    </button>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- ONGLET 1 : VODS & REDIFFUSIONS EXCLUSIVES                                -->
+  <!-- ======================================================================== -->
+  <section id="tab-vods" class="tab-content-panel active">
+    <!-- Barre de recherche et filtres de catégories -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn-nexus btn-glass btn-sm vod-filter-pill active" data-category="all">Tous</button>
+        <button class="btn-nexus btn-glass btn-sm vod-filter-pill" data-category="GTA RP">GTA RP</button>
+        <button class="btn-nexus btn-glass btn-sm vod-filter-pill" data-category="Minecraft">Minecraft</button>
+        <button class="btn-nexus btn-glass btn-sm vod-filter-pill" data-category="Just Chatting">Just Chatting</button>
+      </div>
+
+      <div style="position: relative; min-width: 280px;">
+        <input type="text" id="vod-search-input" placeholder="🔍 Rechercher un live, un jeu..." style="width: 100%; padding: 0.65rem 1rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #fff; outline: none; font-family: inherit; font-size: 0.9rem;">
+      </div>
+    </div>
+
+    <!-- Grille des vidéos interactives -->
+    <div class="vod-grid">
+      <% vods.forEach(function(vod) { %>
+        <div class="vod-card" data-category="<%= vod.category %>" data-title="<%= vod.title %>">
+          <div class="vod-thumb-wrapper">
+            <img class="vod-thumb-img" src="<%= vod.thumbnail %>" alt="<%= vod.title %>">
+            <span class="vod-overlay-badge"><%= vod.badge %></span>
+            <span class="vod-duration-badge"><%= vod.duration %></span>
+          </div>
+          <div class="vod-body">
+            <div class="vod-meta-row">
+              <span style="color: var(--twitch-light); font-weight: 700;"><%= vod.category %></span>
+              <span><%= vod.date %> • <%= vod.views %> vues</span>
+            </div>
+            <h3 class="vod-title"><%= vod.title %></h3>
+            <p class="vod-desc"><%= vod.description %></p>
+            
+            <div style="display: flex; gap: 10px; margin-top: auto;">
+              <button class="btn-nexus btn-primary-twitch btn-sm open-vod-btn" data-video-url="<%= vod.videoUrl %>" data-video-title="<%= vod.title %>" style="flex: 1;">
+                <span>▶ Regarder la VOD</span>
+              </button>
+              <a href="<%= vod.videoUrl %>" download class="btn-nexus btn-glass btn-sm" title="Télécharger le fichier brut">
+                <span>⬇</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- ======================================================================== -->
+  <!-- ONGLET 2 : LE COFFRE VIP (TÉLÉCHARGEMENTS & RESSOURCES)                    -->
+  <!-- ======================================================================== -->
+  <section id="tab-vault" class="tab-content-panel">
+    <div style="margin-bottom: 2rem;">
+      <h2 style="font-size: 1.8rem; font-weight: 800; color: #fff;">Le Coffre des Abonnés</h2>
+      <p style="color: var(--text-muted);">Accédez aux configurations, fichiers de personnalisation et ressources inédites partagées par <%= channelName %>.</p>
+    </div>
+
+    <div class="vault-grid">
+      <% vaultItems.forEach(function(item) { %>
+        <div class="vault-item-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <span class="badge badge-sub" style="font-size: 0.75rem;"><%= item.category %></span>
+            <span style="font-size: 0.85rem; color: var(--neon-cyan); font-weight: 700;"><%= item.size %></span>
+          </div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;"><%= item.title %></h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; flex: 1;"><%= item.description %></p>
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
+            <span style="font-size: 0.8rem; color: var(--text-dim);"><%= item.downloads %> téléchargements</span>
+            <button class="btn-nexus btn-glass btn-sm download-vault-btn" data-item-title="<%= item.title %>" style="border-color: var(--neon-gold); color: #fff;">
+              <span>Télécharger</span>
+              <span>💾</span>
+            </button>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+
+    <!-- Carte Serveur Discord VIP -->
+    <div class="nexus-card" style="margin-top: 2.5rem; border-color: #5865f2; background: linear-gradient(135deg, rgba(88,101,242,0.15), rgba(16,16,22,0.9));">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div style="font-size: 2.5rem;">💬</div>
+          <div>
+            <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff;">Synchronisez vos rôles Discord</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              En liant votre compte Twitch sur Discord, vous obtenez automatiquement le rôle Sub et l'accès aux salons secrets pour discuter en direct avec <%= channelName %>.
+            </p>
+          </div>
+        </div>
+        <a href="<%= discordUrl %>" target="_blank" rel="noopener" class="btn-nexus btn-sm" style="background: #5865f2; color: #fff;">
+          <span>Rejoindre le Discord VIP</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================== -->
+  <!-- ONGLET 3 : BOÎTE À IDÉES COMMUNAUTAIRE (SUB-ONLY)                         -->
+  <!-- ======================================================================== -->
+  <section id="tab-suggestions" class="tab-content-panel">
+    <div class="suggestion-layout">
+      <div>
+        <div style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.8rem; font-weight: 800; color: #fff;">Boîte à Idées des Abonnés</h2>
+          <p style="color: var(--text-muted);">Proposez vos envies pour les prochains streams et votez pour vos concepts favoris.</p>
+        </div>
+
+        <div id="suggestions-list">
+          <% suggestions.forEach(function(s) { %>
+            <div class="suggestion-card">
+              <div class="vote-box" data-id="<%= s.id %>" title="Voter pour cette idée">
+                <span style="font-size: 1.2rem;">▲</span>
+                <span class="vote-count"><%= s.votes %></span>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                  <span class="badge badge-sub" style="font-size: 0.7rem;"><%= s.badge %></span>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">Proposé par <strong><%= s.author %></strong></span>
+                </div>
+                <p style="font-weight: 600; font-size: 1rem; color: var(--text-main);"><%= s.title %></p>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+
+      <!-- Formulaire de soumission latérale -->
+      <div>
+        <div class="nexus-card" style="position: sticky; top: 100px;">
+          <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem; color: #fff;">💡 Proposer une idée</h3>
+          <form id="suggestion-form">
+            <div style="margin-bottom: 1rem;">
+              <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Catégorie</label>
+              <select id="suggestion-category" style="width: 100%; padding: 0.65rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #fff; font-family: inherit;">
+                <option value="GTA RP">GTA RP</option>
+                <option value="Minecraft">Minecraft</option>
+                <option value="Just Chatting">Just Chatting</option>
+                <option value="Autre Jeu">Autre Jeu</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom: 1.2rem;">
+              <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Votre proposition de stream</label>
+              <textarea id="suggestion-input" rows="4" placeholder="Ex: Explorer un donjon secret en coop..." required style="width: 100%; padding: 0.75rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #fff; font-family: inherit; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn-nexus btn-primary-twitch" style="width: 100%;">
+              <span>Envoyer l'idée</span>
+              <span>🚀</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================== -->
+  <!-- ONGLET 4 : PASSEPORT SUB NUMÉRIQUE                                        -->
+  <!-- ======================================================================== -->
+  <section id="tab-passport" class="tab-content-panel">
+    <div class="sub-passport-container">
+      <div class="sub-passport-card">
+        <!-- SVG en filigrane -->
+        <svg class="passport-watermark" viewBox="0 0 24 24">
+          <path fill="#fff" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+        </svg>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">
+          <div>
+            <span style="font-size: 0.75rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--twitch-light);">PASSEPORT COMMUNAUTAIRE</span>
+            <h2 style="font-size: 1.4rem; font-weight: 900; color: #fff;"><%= channelName %> VIP PASS</h2>
+          </div>
+          <span style="font-size: 2rem;">👑</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 2rem;">
+          <img src="<%= user.profileImageUrl %>" alt="<%= user.displayName %>" style="width: 80px; height: 80px; border-radius: 16px; border: 2px solid var(--twitch-primary);">
+          <div>
+            <h3 style="font-size: 1.5rem; font-weight: 800; color: #fff;"><%= user.displayName %></h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">ID Twitch : #<%= user.id %></p>
+            <div style="margin-top: 6px;">
+              <span class="badge badge-sub" style="font-size: 0.75rem;">
+                <%= user.subDetails ? user.subDetails.tierLabel : "Sub" %>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: rgba(0,0,0,0.3); padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; border: 1px solid var(--border-subtle);">
+          <div>
+            <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Statut d'accès</span>
+            <p style="font-weight: 700; color: var(--neon-green); font-size: 1rem;">Autorisé (Sub Confirmé)</p>
+          </div>
+          <div>
+            <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Date de session</span>
+            <p style="font-weight: 700; color: #fff; font-size: 1rem;"><%= user.joinedAt || "Aujourd'hui" %></p>
+          </div>
+        </div>
+
+        <button onclick="showToast('Badge copié ! Partagez votre soutien sur le Discord ou les réseaux.', 'info')" class="btn-nexus btn-glass" style="width: 100%; justify-content: center;">
+          <span>📋 Copier ma carte d'abonné</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,157 @@
+<%- include('partials/header', { pageTitle: 'Accueil • ' + channelName + ' Sub Nexus' }) %>
+
+<main class="main-wrapper">
+
+  <!-- Section Hero -->
+  <section class="hero-nexus">
+    <div class="hero-badge-pill">
+      <span>✨ Plateforme Officielle Abonnés</span>
+    </div>
+
+    <h1 class="hero-title">Le Sanctuaire Privé des Subs de <%= channelName %></h1>
+    <p class="hero-subtitle">
+      Connectez votre compte Twitch en un clic. Si vous êtes abonné à la chaîne, débloquez immédiatement l'accès aux rediffusions intégrales de streams, aux packs de mods exclusifs et au vote communautaire.
+    </p>
+
+    <!-- Zone CTA principale -->
+    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+      <% if (user) { %>
+        <% if (user.isSubscribed) { %>
+          <a href="/vip" class="btn-nexus btn-emerald" style="font-size: 1.1rem; padding: 1rem 2.2rem;">
+            <span>👑 Ouvrir Mon Espace VIP</span>
+            <span>→</span>
+          </a>
+        <% } else { %>
+          <a href="/not-sub" class="btn-nexus btn-primary-twitch" style="font-size: 1.05rem;">
+            <span>🔒 Accès Restreint (Voir Pourquoi)</span>
+          </a>
+          <a href="https://twitch.tv/subs/<%= channelName %>" target="_blank" rel="noopener" class="btn-nexus btn-glass">
+            <span>⭐ S'abonner sur Twitch</span>
+          </a>
+        <% } %>
+      <% } else { %>
+        <a href="/login" class="btn-nexus btn-primary-twitch" style="font-size: 1.15rem; padding: 1rem 2.4rem;">
+          <svg style="width: 20px; height: 20px; fill: #fff;" viewBox="0 0 24 24">
+            <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+          </svg>
+          <span>Se connecter avec Twitch</span>
+        </a>
+        <a href="https://twitch.tv/<%= channelName %>" target="_blank" rel="noopener" class="btn-nexus btn-glass">
+          <span>Découvrir la Chaîne</span>
+        </a>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- Carte Live Twitch en Direct si en stream -->
+  <% if (liveStatus && liveStatus.isLive) { %>
+    <section style="margin-bottom: 3.5rem;">
+      <div class="nexus-card" style="border-color: rgba(235, 4, 0, 0.4); background: linear-gradient(135deg, rgba(235,4,0,0.08), rgba(20,20,26,0.9));">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="position: relative;">
+              <span class="pulse-dot" style="position: absolute; top: -4px; right: -4px;"></span>
+              <img src="<%= liveStatus.thumbnailUrl %>" alt="Aperçu Live" style="width: 140px; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span class="badge badge-sub" style="background: rgba(235,4,0,0.2); color: #ff5e5b; border: 1px solid #eb0400;">STREAM EN DIRECT</span>
+                <span style="font-size: 0.85rem; color: var(--text-muted);"><%= liveStatus.game %></span>
+              </div>
+              <h3 style="font-size: 1.25rem; font-weight: 800; color: #fff;"><%= liveStatus.title %></h3>
+            </div>
+          </div>
+          <a href="https://twitch.tv/<%= channelName %>" target="_blank" rel="noopener" class="btn-nexus btn-primary-twitch btn-sm">
+            <span>Rejoindre le Live</span>
+            <span>🔴</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <!-- Grille des Avantages VIP -->
+  <section style="margin-bottom: 4rem;">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem;">Ce qui vous attend dans l'Espace VIP</h2>
+      <p style="color: var(--text-muted);">Des privilèges exclusifs réservés aux personnes qui soutiennent la chaîne.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+      <div class="nexus-card">
+        <div style="font-size: 2.2rem; margin-bottom: 1rem;">🎬</div>
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #fff;">VODs & Replays Complets</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Revivez l'intégralité des streams sans aucune coupure de son liée aux musiques et avec la meilleure résolution disponible.
+        </p>
+      </div>
+
+      <div class="nexus-card">
+        <div style="font-size: 2.2rem; margin-bottom: 1rem;">📦</div>
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #fff;">Le Coffre de Téléchargements</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Téléchargez mes profils graphiques, modpacks optimisés (Better MC), dossiers GTA RP et fonds d'écran 4K.
+        </p>
+      </div>
+
+      <div class="nexus-card">
+        <div style="font-size: 2.2rem; margin-bottom: 1rem;">💡</div>
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #fff;">Boîte à Idées & Votes</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Proposez vos idées de lives et votez pour les prochains jeux ou concepts testés en direct sur la chaîne.
+        </p>
+      </div>
+
+      <div class="nexus-card">
+        <div style="font-size: 2.2rem; margin-bottom: 1rem;">💬</div>
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #fff;">Rôles & Salons Discord</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Synchronisation immédiate de vos rôles sur Discord pour échanger directement avec la communauté d'abonnés.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aperçu VODs Verrouillées pour visiteurs -->
+  <section>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h3 style="font-size: 1.5rem; font-weight: 800;">Aperçu des Dernières Rediffusions</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Réservé aux membres avec abonnement actif (Prime ou Tier 1/2/3)</p>
+      </div>
+      <% if (!user || !user.isSubscribed) { %>
+        <a href="/login" class="btn-nexus btn-glass btn-sm">Se connecter pour débloquer 🔓</a>
+      <% } %>
+    </div>
+
+    <div class="vod-grid">
+      <% vodsPreview.forEach(function(vod) { %>
+        <div class="vod-card" style="position: relative;">
+          <div class="vod-thumb-wrapper">
+            <img class="vod-thumb-img" src="<%= vod.thumbnail %>" alt="<%= vod.title %>">
+            <span class="vod-overlay-badge"><%= vod.badge %></span>
+            <span class="vod-duration-badge"><%= vod.duration %></span>
+            
+            <% if (!user || !user.isSubscribed) { %>
+              <div style="position: absolute; inset: 0; background: rgba(8, 8, 12, 0.7); backdrop-filter: blur(4px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+                <span style="font-size: 2rem;">🔒</span>
+                <span style="font-weight: 700; font-size: 0.85rem; color: #fff;">Réservé aux Subs</span>
+              </div>
+            <% } %>
+          </div>
+          <div class="vod-body">
+            <div class="vod-meta-row">
+              <span style="color: var(--twitch-light); font-weight: 600;"><%= vod.category %></span>
+              <span><%= vod.date %></span>
+            </div>
+            <h4 class="vod-title"><%= vod.title %></h4>
+            <p class="vod-desc"><%= vod.description %></p>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>

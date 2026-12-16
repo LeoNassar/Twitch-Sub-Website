@@ -1,0 +1,30 @@
+{
+  "name": "twitch-sub-nexus",
+  "version": "2.0.0",
+  "description": "Plateforme d'élite pour communauté Twitch : Authentification OAuth2, vérification d'abonnement en temps réel, hub VODs VIP, boîte à idées et design cyber-glassmorphism",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "twitch",
+    "oauth2",
+    "subscribers",
+    "helix-api",
+    "express",
+    "vip-platform",
+    "streamer"
+  ],
+  "author": "Streamer Pro & Fullstack Dev",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

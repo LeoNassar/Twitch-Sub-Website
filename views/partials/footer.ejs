@@ -1,0 +1,32 @@
+  <!-- Modal Lecteur Vidéo Plein Écran -->
+  <div id="video-modal" class="video-modal-backdrop">
+    <div class="video-modal-content">
+      <div class="video-modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="color: var(--twitch-light); font-size: 1.2rem;">🎬</span>
+          <h3 id="modal-video-title" style="font-size: 1.1rem; color: #fff;">Lecteur VOD Exclusif</h3>
+        </div>
+        <button id="modal-close-btn" class="btn-nexus btn-glass btn-sm" style="padding: 4px 12px;">✕ Fermer</button>
+      </div>
+      <div class="video-player-container">
+        <video id="modal-video-player" controls preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conteneur global de Toasts -->
+  <div id="nexus-toast-container" class="nexus-toast-container"></div>
+
+  <!-- Pied de page -->
+  <footer class="nexus-footer">
+    <div class="footer-links">
+      <a href="https://twitch.tv/<%= channelName %>" target="_blank" rel="noopener" class="footer-link">Twitch</a>
+      <a href="<%= discordUrl %>" target="_blank" rel="noopener" class="footer-link">Discord Communautaire</a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" class="footer-link">Réseaux Sociaux</a>
+    </div>
+    <p>© <%= new Date().getFullYear() %> <strong><%= channelName %></strong> • Plateforme privée propulsée par Twitch Helix API</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

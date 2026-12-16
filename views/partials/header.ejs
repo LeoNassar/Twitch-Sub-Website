@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle : channelName + ' • Espace VIP Sub' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Canvas des particules en arrière-plan -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Navbar moderne avec statut de live en temps réel -->
+  <header class="nexus-navbar">
+    <div style="display: flex; align-items: center; gap: 24px;">
+      <a href="/" class="brand-wrapper">
+        <div class="brand-logo-hex">
+          <svg viewBox="0 0 24 24">
+            <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span><%= channelName %></span>
+          <span class="brand-tag">NEXUS</span>
+        </div>
+      </a>
+
+      <!-- Indicateur Live Stream dynamique -->
+      <% if (liveStatus && liveStatus.isLive) { %>
+        <a href="https://twitch.tv/<%= channelName %>" target="_blank" rel="noopener" class="live-indicator-pill is-live" title="En live : <%= liveStatus.title %>">
+          <span class="pulse-dot"></span>
+          <span>LIVE • <%= liveStatus.viewerCount %> spectateurs</span>
+        </a>
+      <% } else { %>
+        <div class="live-indicator-pill is-offline" title="Actuellement hors-ligne">
+          <span style="font-size: 0.75rem;">⚪</span>
+          <span>Hors-ligne</span>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="nav-actions">
+      <% if (user) { %>
+        <div class="nav-profile-chip">
+          <img class="nav-avatar" src="<%= user.profileImageUrl %>" alt="<%= user.displayName %>">
+          <span class="nav-username"><%= user.displayName %></span>
+          <% if (user.isSubscribed) { %>
+            <span class="badge badge-sub" style="font-size: 0.72rem; padding: 2px 8px; background: rgba(0,245,147,0.15); color: #00f593; border: 1px solid #00f593; border-radius: 99px;">
+              <%= user.subDetails ? user.subDetails.tierLabel : 'Sub' %>
+            </span>
+          <% } else { %>
+            <span class="badge badge-not-sub" style="font-size: 0.72rem; padding: 2px 8px; background: rgba(235,4,0,0.15); color: #ff5e5b; border: 1px solid #eb0400; border-radius: 99px;">
+              Non-Sub
+            </span>
+          <% } %>
+        </div>
+
+        <% if (user.isSubscribed) { %>
+          <a href="/vip" class="btn-nexus btn-glass btn-sm">⭐ Mon Hub</a>
+        <% } %>
+
+        <a href="/logout" class="btn-nexus btn-glass btn-sm" title="Se déconnecter">Déconnexion</a>
+      <% } else { %>
+        <a href="/login" class="btn-nexus btn-primary-twitch btn-sm">
+          <svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24">
+            <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+          </svg>
+          Connexion Twitch
+        </a>
+      <% } %>
+    </div>
+  </header>
